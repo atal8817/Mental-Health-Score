@@ -1,9 +1,22 @@
-import joblib
+import importlib
+
+try:
+    joblib = importlib.import_module("joblib")
+except ImportError as exc:
+    raise RuntimeError("The 'joblib' package is required. Install it with 'pip install joblib'.") from exc
+
 import pandas as pd
-from fastapi import FastAPI
+
+try:
+    fastapi = importlib.import_module("fastapi")
+except ImportError as exc:
+    raise RuntimeError("The 'fastapi' package is required. Install it with 'pip install fastapi'.") from exc
+
+FastAPI = fastapi.FastAPI
+
 from pydantic import BaseModel, Field
 from typing import Literal
-from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.cors import CORSMiddleware
 
 model = joblib.load('Mental_Health_Model.pkl')
 top_countries = ['Other','India','USA','Canada','Australia','UK','Germany','Mexico','Turkey',

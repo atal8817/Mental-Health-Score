@@ -2,5 +2,5 @@ fastapi
 joblib
 pandas
 pydantic
-scikit-learn
+scikit-learn==1.9.0
 uvicorn
