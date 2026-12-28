@@ -25,8 +25,7 @@ top_countries = ['Other','India','USA','Canada','Australia','UK','Germany','Mexi
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["null"],
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_origins=["**"],
     allow_methods=["POST"],
     allow_headers=["Content-Type"],
 )
